@@ -1,4 +1,4 @@
-CREATE DATABASE  IF NOT EXISTS `biblioteca_db` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+CREATE DATABASE  IF NOT EXISTS `biblioteca_db` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
 USE `biblioteca_db`;
 -- MySQL dump 10.13  Distrib 8.0.41, for Win64 (x86_64)
 --
@@ -40,7 +40,7 @@ CREATE TABLE `emprestimos` (
   CONSTRAINT `fk_emprestimos_livro` FOREIGN KEY (`id_livro`) REFERENCES `livros` (`id_livro`) ON DELETE SET NULL ON UPDATE CASCADE,
   CONSTRAINT `fk_emprestimos_multa` FOREIGN KEY (`id_multa`) REFERENCES `multas` (`id_multa`) ON DELETE SET NULL ON UPDATE CASCADE,
   CONSTRAINT `fk_emprestimos_usuario` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id_usuario`) ON DELETE SET NULL ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -70,7 +70,7 @@ CREATE TABLE `livros` (
   `numero_exemplares` int NOT NULL DEFAULT '1',
   `tipo_de_material` enum('livro','periódico','tese','dissertação','audiovisual') NOT NULL,
   PRIMARY KEY (`id_livro`)
-) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -103,7 +103,7 @@ CREATE TABLE `multas` (
   KEY `fk_multas_emprestimo` (`id_emprestimo`),
   CONSTRAINT `fk_multas_emprestimo` FOREIGN KEY (`id_emprestimo`) REFERENCES `emprestimos` (`id_emprestimo`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `fk_multas_usuario` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id_usuario`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -132,7 +132,7 @@ CREATE TABLE `relatorios` (
   PRIMARY KEY (`id_relatorio`),
   KEY `fk_relatorios_usuario` (`id_usuario`),
   CONSTRAINT `fk_relatorios_usuario` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id_usuario`) ON DELETE SET NULL ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -163,7 +163,7 @@ CREATE TABLE `reservas` (
   KEY `fk_reservas_livro` (`id_livro`),
   CONSTRAINT `fk_reservas_livro` FOREIGN KEY (`id_livro`) REFERENCES `livros` (`id_livro`) ON DELETE CASCADE ON UPDATE CASCADE,
   CONSTRAINT `fk_reservas_usuario` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id_usuario`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -195,7 +195,7 @@ CREATE TABLE `usuarios` (
   PRIMARY KEY (`id_usuario`),
   UNIQUE KEY `cpf` (`cpf`),
   UNIQUE KEY `email` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -271,7 +271,7 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET @saved_col_connection     = @@collation_connection */;
 /*!50001 SET character_set_client      = utf8mb4 */;
 /*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
+/*!50001 SET collation_connection      = utf8mb4_general_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
 /*!50013 DEFINER=`root`@`localhost` SQL SECURITY DEFINER */
 /*!50001 VIEW `vw_disponibilidade` AS select `l`.`id_livro` AS `id_livro`,`l`.`titulo` AS `titulo`,`l`.`numero_exemplares` AS `numero_exemplares`,(`l`.`numero_exemplares` - count(`e`.`id_emprestimo`)) AS `disponibilidade` from (`livros` `l` left join `emprestimos` `e` on(((`l`.`id_livro` = `e`.`id_livro`) and (`e`.`data_devolucao` is null)))) group by `l`.`id_livro`,`l`.`titulo`,`l`.`numero_exemplares` */;
@@ -289,7 +289,7 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET @saved_col_connection     = @@collation_connection */;
 /*!50001 SET character_set_client      = utf8mb4 */;
 /*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
+/*!50001 SET collation_connection      = utf8mb4_general_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
 /*!50013 DEFINER=`root`@`localhost` SQL SECURITY DEFINER */
 /*!50001 VIEW `vw_emprestimos` AS select `e`.`id_emprestimo` AS `id_emprestimo`,`e`.`id_usuario` AS `id_usuario`,`e`.`id_livro` AS `id_livro`,`e`.`data_emprestimo` AS `data_emprestimo`,`e`.`data_prevista` AS `data_prevista`,`e`.`data_devolucao` AS `data_devolucao`,(case when (`e`.`data_devolucao` is not null) then 'devolvido' when (curdate() > `e`.`data_prevista`) then 'atrasado' else 'emprestado' end) AS `status_calculado` from `emprestimos` `e` */;
@@ -307,7 +307,7 @@ SET character_set_client = @saved_cs_client;
 /*!50001 SET @saved_col_connection     = @@collation_connection */;
 /*!50001 SET character_set_client      = utf8mb4 */;
 /*!50001 SET character_set_results     = utf8mb4 */;
-/*!50001 SET collation_connection      = utf8mb4_0900_ai_ci */;
+/*!50001 SET collation_connection      = utf8mb4_general_ci */;
 /*!50001 CREATE ALGORITHM=UNDEFINED */
 /*!50013 DEFINER=`root`@`localhost` SQL SECURITY DEFINER */
 /*!50001 VIEW `vw_emprestimos_detalhados` AS select `e`.`id_emprestimo` AS `id_emprestimo`,`e`.`data_emprestimo` AS `data_emprestimo`,`e`.`data_prevista` AS `data_prevista`,`e`.`data_devolucao` AS `data_devolucao`,`u`.`id_usuario` AS `id_usuario`,`u`.`nome_completo` AS `nome_completo`,`l`.`id_livro` AS `id_livro`,`l`.`titulo` AS `titulo`,(case when (`e`.`data_devolucao` is not null) then 'devolvido' when (curdate() > `e`.`data_prevista`) then 'atrasado' else 'emprestado' end) AS `status_calculado` from ((`emprestimos` `e` join `usuarios` `u` on((`e`.`id_usuario` = `u`.`id_usuario`))) join `livros` `l` on((`e`.`id_livro` = `l`.`id_livro`))) */;

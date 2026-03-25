@@ -1,0 +1,37 @@
+services:
+  db:
+    image: mysql:8.0
+    restart: always
+    environment: 
+      MYSQL_ROOT_PASSWORD: "2257"
+      MYSQL_DATABASE: "biblioteca_db"
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./biblioteca_db/biblioteca_db.sql:/docker-entrypoint-initdb.d/1-setup.sql
+      - ./seed_livros.sql:/docker-entrypoint-initdb.d/2-seed.sql
+
+  backend:
+    build: ./biblioteca-backend
+    ports: 
+      - "3000:3000" 
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: "2257"
+      DB_NAME: biblioteca_db
+    depends_on: 
+      - db
+  frontend:
+    build: ./biblioteca-frontend
+    ports: 
+    - "5173:5173"
+    volumes: 
+    - ./biblioteca-frontend:/app
+    - /app/node_modules 
+    environment:
+    - VITE_API_URL=http://localhost:3000
+volumes:
+    mysql_data:
+
+  

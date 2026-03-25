@@ -13,43 +13,17 @@ desktops, e eficiência no gerenciamento do acervo e dos usuários.
 
 ## Rodando localmente
 
-Clone o projeto
+## 🐳 Rodando com Docker (Recomendado)
 
-```bash
-  git clone https://link-para-o-projeto
-```
+A maneira mais rápida de rodar o projeto com todas as dependências (Banco de Dados, Backend e Frontend) é utilizando o Docker.
 
-Entre no diretório do projeto
+### Pré-requisitos
+* [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado e em execução.
 
-```bash
-  cd biblioteca-backend
-```
+### Passo a Passo
 
-Instale as dependências
-
-```bash
-  npm install
-```
-
-Inicie o servidor
-
-```bash
-  npm start
-```
-Abra outro terminal para rodar o front-end
-```bash
-  cd biblioteca-frontend
-```
-
-Instale as dependências
-
-```bash
-  npm install
-```
-
-Inicie o servidor
-
-```bash
-  npm run dev
-```
+1. **Clone o repositório:**
+   ```bash
+   git clone https://github.com/Magno2257/projeto_aplicado_III.git
+   cd projeto-aplicado-III
 
