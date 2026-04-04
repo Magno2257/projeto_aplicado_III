@@ -1,0 +1,62 @@
+:root{
+  --azul: #1a365d;
+  --branco: #fff;
+  --cinza-claro: #d9d9d9;
+  --dourado: #d4af37;
+  --azul-acinzentado: #526874;
+}
+    
+.imagem-fundo {
+    background: linear-gradient(
+    rgba(20, 40, 80, 0.7),rgb(20, 40, 80)), 
+    url("/Gemini_Generated_Image_o15i1lo15i1lo15i.png") center / cover no-repeat;
+    width: 100vw;
+    height: 100vh;
+    padding: 0;
+    margin: 0;
+    background-color: var(--cinza-claro);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.meio {
+    width: 500px;
+}
+.subtitulo {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 40px;
+    color:var(--branco);
+}
+
+label {
+    color: var(--branco);
+}
+
+.cancelar {
+    background-color: rgb(168, 15, 15) !important;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 150px;
+    height: 50px;
+    
+}
+.cancelar:hover {
+    background-color: rgb(130, 17, 17) !important;
+}
+.confirmar {
+    background-color: #3a8de4 !important;
+    color: var(--branco);
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 150px;
+    height: 50px;
+}
+
+.confirmar:hover {
+    background-color: #3877ba !important;
+}
+

@@ -1,29 +1,32 @@
+📚 Projeto de Gerenciamento de Biblioteca
+Este sistema automatiza a administração de acervos escolares, permitindo buscas avançadas, reservas online e controle eficiente de empréstimos e devoluções. A solução foca na segurança dos dados e na acessibilidade entre dispositivos móveis e desktops.
 
-# Projeto de Gerenciamento de Biblioteca
+🚀 Rodando localmente
+A maneira mais rápida e segura de rodar o projeto com todas as dependências (Banco de Dados, Backend e Frontend) é utilizando o Docker, garantindo que o ambiente seja idêntico em qualquer máquina.
 
-É comum que bibliotecas enfrentem desafios na organização de seu acervo, como controle de
-empréstimos e eficiência no atendimento. Isso pode resultar em processos manuais demorados,
-dificuldades na localização de materiais e extravios. Para solucionar o problema da escola, um
-sistema de gerenciamento para a biblioteca automatizaria a administração do acervo, permitindo
-buscas avançadas, reservas online, notificações automáticas e controle eficiente de empréstimos
-e devoluções. Essa solução melhora a experiência dos leitores e otimiza o trabalho dos
-bibliotecários, garantindo maior segurança dos dados, acessibilidade em dispositivos móveis e
-desktops, e eficiência no gerenciamento do acervo e dos usuários.
+📋 Pré-requisitos
+Docker Desktop instalado e em execução.
 
+Git instalado para clonar o repositório.
 
-## Rodando localmente
+🛠️ Passo a Passo
+Clone o repositório:
 
-## 🐳 Rodando com Docker (Recomendado)
+Bash
+git clone https://github.com/Magno2257/projeto_aplicado_III.git
 
-A maneira mais rápida de rodar o projeto com todas as dependências (Banco de Dados, Backend e Frontend) é utilizando o Docker.
+cd projeto_aplicado_III
 
-### Pré-requisitos
-* [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado e em execução.
+Suba o ambiente com Docker Compose:
+Este comando irá baixar as imagens, configurar as redes internas e iniciar todos os serviços (Banco de Dados, API e Interface) automaticamente.
 
-### Passo a Passo
+Bash
 
-1. **Clone o repositório:**
-   ```bash
-   git clone https://github.com/Magno2257/projeto_aplicado_III.git
-   cd projeto-aplicado-III
+docker-compose up --build
 
+Acesse a aplicação:
+Após o carregamento, abra o seu navegador e acesse:
+
+Frontend: http://localhost:3000
+
+Backend (API): http://localhost:5000

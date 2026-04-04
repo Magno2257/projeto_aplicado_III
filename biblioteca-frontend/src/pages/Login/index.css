@@ -1,0 +1,43 @@
+:root{
+  --azul: #1a365d;
+  --branco: #fff;
+  --cinza-claro: #d9d9d9;
+  --dourado: #d4af37;
+  --azul-acinzentado: #526874;
+}
+
+.login-page-container {
+  background: url(../../../public/unnamed.jpg) center / cover no-repeat;
+  padding: 0;
+  margin: 0;
+  max-width: 100vw;
+  height: 100vh;
+}
+
+.card{background:var(--cinza-claro);border-radius:8px;box-shadow:0 6px 18px rgba(19,24,31,0.06)}
+
+.text-muted {
+  text-align: center;
+  font-weight: 400;
+}
+.d-flex  {
+  justify-content: center;
+}
+.texto-link {
+  color: #465369 !important;
+}
+
+.auth-card{max-width:500px;padding:22px; height: 450px; margin-right: 50px;}
+
+.multas-item{padding:12px;border-bottom:1px solid rgba(0,0,0,0.04)}
+
+.btn-login{
+  background:var(--azul-acinzentado);
+  border-color:var(--primary); 
+  width:414px; 
+  height: 70px; 
+}
+
+
+/* small helpers */
+.btn-login:hover{ background: #454c4e;}
