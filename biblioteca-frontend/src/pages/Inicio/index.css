@@ -1,0 +1,124 @@
+.sugestao {
+    height: 70vh;
+    width: 100%;
+    background-color: #3d4444;
+    color: #fff;
+}
+
+.barra-busca-custom {
+    margin: 30px auto ;
+    width: 600px !important;
+    height: 50px;
+    border: #1a365d !important;
+    border-radius: 30px !important;
+    background-color: #1a365d !important;
+    color: #fff !important;
+    background-image: url('/lupa.png'); 
+    background-repeat: no-repeat;
+    background-position: 20px center;
+    background-size: 25px;
+    padding-left: 60px !important;
+}
+.barra-busca-custom:focus {
+    background-image: none !important;
+    padding-left: 20px !important;
+    color: #fff !important;
+    background-color: #1a365d !important;
+    outline: none;
+    box-shadow: none;
+}
+
+.barra-busca-custom::placeholder {
+    color: #fff !important;
+    opacity: 1;
+}
+
+.barra-busca-custom:focus::placeholder {
+    color: transparent !important;
+}
+
+.barra-busca-custom:focus {
+    background-image: none !important;
+    padding-left: 20px !important;
+    outline: none;
+}
+
+
+.card-livro {
+    background-color: #1a365d; 
+    width: 180px; 
+    height: 400px;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-livro {
+    background-color: #1a365d; 
+    width: 200px; 
+    height: 430px;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.info-livro {
+    padding: 10px;
+    text-align: center;
+    color: #fff;
+}
+
+.carrossel-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0 40px; 
+}
+
+.justify-content-between {
+    justify-content: space-between !important;
+    width: 100%;
+}
+
+.faixa-navegacao {
+    position: absolute;
+    height: 100%;
+    width: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+    color: white;
+    font-size: 2rem;
+    opacity: 0; 
+}
+
+.carrossel-wrapper:hover .faixa-navegacao {
+    opacity: 1;
+}
+
+.faixa-navegacao.esquerda {
+    left: 0;
+    background: linear-gradient(to right, rgba(26, 54, 93, 0.8), transparent);
+}
+
+.faixa-navegacao.direita {
+    right: 0;
+    background: linear-gradient(to left, rgba(26, 54, 93, 0.8), transparent);
+}
+
+.faixa-navegacao.esquerda:hover {
+    background: linear-gradient(to right, rgba(26, 54, 93, 1), transparent);
+    font-size: 2.5rem;
+}
+
+.faixa-navegacao.direita:hover {
+    background: linear-gradient(to left, rgba(26, 54, 93, 1), transparent);
+    font-size: 2.5rem;
+}

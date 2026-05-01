@@ -101,7 +101,7 @@ export default function UsuarioCadastro() {
         await api.post("/usuarios", formData);
         alert("Usuário cadastrado com sucesso!");
       }
-      navigate("/usuarios");
+      navigate("/Livros");
     } catch (err) {
       alert("Erro ao salvar usuário");
       console.error(err);

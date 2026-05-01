@@ -30,7 +30,7 @@ export default function Login() {
       localStorage.setItem("token", token);
       localStorage.setItem("user", JSON.stringify(user || { email }));
       // Após login, ir direto para a lista de livros
-      navigate("/livros");
+      navigate("/Inicio");
     } catch (err) {
       // Mostrar mensagem do backend quando disponível
       const status = err?.response?.status;

@@ -1,0 +1,60 @@
+:root{
+  --azul: #1a365d;
+  --branco: #fff;
+  --cinza-claro: #d9d9d9;
+  --dourado: #d4af37;
+  --azul-acinzentado: #526874;
+}
+
+.sidebar {
+    width: 300px;
+    background-color: #1a365d;
+}
+
+.nav-link {
+    width: 170px;
+}
+
+.icone {
+    width: 24px;
+}
+
+.animacao.hover-border::before,
+.animacao.hover-border::after {
+  width: 0%; height: 0%;
+  opacity: 0;
+  transition: width 0.2s 0.15s linear, height 0.15s linear, opacity 0s 0.35s;
+}
+.animacao.hover-border::before {
+  top: 0; right: 0;
+  border-top: 1px solid var(--dourado);
+  border-left: 1px solid var(--dourado);
+}
+.animacao.hover-border::after {
+  bottom: 0; left: 0;
+  border-bottom: 1px solid var(--dourado);
+  border-right: 1px solid var(--dourado);
+}
+.animacao.hover-border:hover::before,
+.animacao.hover-border:hover::after {
+  width: 100%; height: 99%;
+  opacity: 1;
+  transition: width 0.2s linear, height 0.15s 0.2s linear, opacity 0s;   
+}
+
+:active, :hover, :focus {
+  outline: 0!important;
+  outline-offset: 0;
+}
+::before,
+::after {
+  position: absolute;
+  content: "";
+}
+
+.animacao {
+  position: relative;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
