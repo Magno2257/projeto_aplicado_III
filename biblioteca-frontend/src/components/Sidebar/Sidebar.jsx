@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
+import { NavHashLink } from "react-router-hash-link";
 import "./index.css";
 
 export default function Sidebar() {
+
   return (
     <nav className="sidebar m-0 vh-100 flex-column align-items-start">
       <div className="container d-flex flex-column mt-4">
@@ -25,8 +27,8 @@ export default function Sidebar() {
             </li>
             <li className="nav-item ms-4">
               <Link
-                className="nav-link text-white animacao hover-border mt-2"
-                to="/livros"
+                to="/inicio#meu-acervo"
+                className={`nav-link text-white animacao hover-border mt-2`}
               >
                 <img src="/livro.png" alt="Acervo" className="icone me-3" />
                 <span>Acervo</span>

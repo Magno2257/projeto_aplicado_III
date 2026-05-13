@@ -15,6 +15,9 @@ services:
     build: ./biblioteca-backend
     ports: 
       - "3000:3000" 
+    volumes:
+      - ./biblioteca-backend:/app          
+      - /app/node_modules
     environment:
       DB_HOST: db
       DB_USER: root

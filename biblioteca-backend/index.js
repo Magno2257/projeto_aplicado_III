@@ -15,12 +15,13 @@ const dbConfig = {
 };
 
 let pool;
+const rotaExterno = require('./routes/externo.js');
+app.use('/externo', rotaExterno());
 
 async function initializeDb() {
   pool = await mysql.createPool(dbConfig);
   console.log('Banco de dados conectado!');
 
-  // Importar rotas depois que o pool estiver disponível
   const usuariosRoutes = require('./routes/usuarios')(pool);
   const livrosRoutes = require('./routes/livros')(pool);
   const emprestimosRoutes = require('./routes/emprestimos')(pool);
@@ -29,6 +30,7 @@ async function initializeDb() {
   const authRoutes = require('./routes/auth')(pool);
   const multasRoutes = require('./routes/multas')(pool);
   const testeRoutes = require('./routes/teste')(pool);
+  
   app.use('/usuarios', usuariosRoutes);
   app.use('/livros', livrosRoutes);
   app.use('/emprestimos', emprestimosRoutes);
@@ -37,6 +39,7 @@ async function initializeDb() {
   app.use('/auth', authRoutes);
   app.use('/multas', multasRoutes);
   app.use('/teste', testeRoutes);
+  
 }
 
 initializeDb().catch(console.error);

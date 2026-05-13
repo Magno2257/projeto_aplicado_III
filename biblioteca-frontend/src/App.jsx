@@ -24,9 +24,9 @@ function Layout({ children }) {
   const mostrarSidebar = !rotasSemSidebar.includes(location.pathname);
 
   return (
-    <div className={mostrarSidebar ? "d-flex" : ""}>
+    <div className={mostrarSidebar ? "layout-container" : ""}>
       {mostrarSidebar && <Sidebar />}
-      <div className={mostrarSidebar ? "flex-grow-1 overflow-auto" : ""}>
+      <div className={mostrarSidebar ? "conteudo-scroll" : ""}>
         {children}
       </div>
     </div>
