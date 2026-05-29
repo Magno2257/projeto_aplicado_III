@@ -15,6 +15,7 @@ import Relatorios from "./pages/Relatorios";
 import Multas from "./pages/Multas";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Sidebar from "./components/Sidebar/Sidebar";
+import InfoLivros from "./pages/info-livro/infoLivros";
 
 function Layout({ children }) {
   const location = useLocation();
@@ -26,9 +27,7 @@ function Layout({ children }) {
   return (
     <div className={mostrarSidebar ? "layout-container" : ""}>
       {mostrarSidebar && <Sidebar />}
-      <div className={mostrarSidebar ? "conteudo-scroll" : ""}>
-        {children}
-      </div>
+      <div className={mostrarSidebar ? "conteudo-scroll" : ""}>{children}</div>
     </div>
   );
 }
@@ -65,6 +64,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <Inicio />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/livro/:id/*"
+            element={
+              <ProtectedRoute>
+                <InfoLivros />
               </ProtectedRoute>
             }
           />

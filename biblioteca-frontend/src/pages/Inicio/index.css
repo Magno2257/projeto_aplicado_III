@@ -52,12 +52,17 @@ body {
 .card-livro {
   background-color: #1a365d;
   width: 200px;
-  height: 420px;
+  height: 430px;
   border-radius: 4px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.card-livro img {
+  height: 200px !important; 
+  object-fit: cover;
 }
 
 .info-livro {
@@ -70,17 +75,20 @@ body {
   height: 40px; 
   display: -webkit-box; 
   -webkit-box-orient: vertical; 
-  -webkit-line-clamp: 2; 
+  -webkit-line-clamp: 1; 
   overflow: hidden;
-  margin-bottom: 10px;
+  margin-bottom: 1rem;
   margin-top: 5px;
 }
 
 .info-livro p {
-  font-size: 0.85rem;
-  white-space: nowrap; 
+  margin-bottom: 1rem;
+  font-size: 0.8rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
   overflow: hidden;
-  text-overflow: ellipsis; 
+  text-overflow: ellipsis;
 }
 
 .carrossel-wrapper {
@@ -188,5 +196,20 @@ body {
   background-color: #fff;
   min-height: 100vh; 
   padding: 60px 0;
+}
+
+/* Container para organizar os preços dentro do card */
+.valor-container {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px;
+  border-radius: 4px;
+  margin: 5px 0;
+}
+
+.valor-container {
+  background: transparent; 
+  padding: 5px;
+  border-radius: 4px;
+  margin-bottom: 8px;
 }
 

@@ -1,21 +1,28 @@
 import { useState, useEffect, useCallback } from "react";
 import { Form, Container, Row, Col } from "react-bootstrap";
-import { useLocation } from "react-router-dom";
+import { useLocation, Link } from "react-router-dom";
 import api from "../../services/api";
 import "./index.css";
 
 export default function Livros() {
   const { hash } = useLocation();
-  const mockEmprestimos = [
-    {
-      id: 1,
-      livro: {
-        titulo: "Lógica de Programação",
-        capa: "https://via.placeholder.com/150",
-      },
-      data_devolucao: "15/03/2026",
-    },
-  ];
+  const gerarDadosFinanceiros = (id) => {
+    const precosBase = [29.9, 45.0, 19.8, 59.0, 34.5, 42.9, 15.5, 89.9];
+    const taxasAtraso = [1.5, 2.0, 2.5, 3.0, 1.8, 4.0];
+
+    const idString = String(id || "0");
+    const semente = idString
+      .split("")
+      .reduce((acc, char) => acc + char.charCodeAt(0), 0);
+
+    const preco = precosBase[semente % precosBase.length];
+    const taxa = taxasAtraso[semente % taxasAtraso.length];
+
+    return {
+      preco_venda: preco || 29.9,
+      taxa_diaria: taxa || 1.5,
+    };
+  };
 
   const [busca, setBusca] = useState("");
   const [indiceCarrosel, setIndiceCarrosel] = useState(0);
@@ -23,19 +30,18 @@ export default function Livros() {
   const [catalago, setCatalago] = useState([]);
   const [pagina, setPagina] = useState(1);
   const [carregando, setCarregando] = useState(false);
-  const [livrosEmprestados, setLivrosEmprestados] = useState(mockEmprestimos);
+  const [livrosEmprestados, setLivrosEmprestados] = useState([]);
 
   const realizarBuscaAcervo = useCallback(async (termo, novaPagina = 1) => {
-    const termoFinal = !termo || termo.length < 3 ? "tecnologia" : termo;
-    setCarregando(true); 
+    setCarregando(true);
     try {
-      const res = await api.get("/externo/buscar-aberto", {
-        params: { q: termoFinal, page: novaPagina },
+      const res = await api.get("/livros/acervo/externo", {
+        params: { q: termo, page: novaPagina },
       });
 
       if (res.data) {
         setCatalago(res.data);
-        setPagina(novaPagina); 
+        setPagina(novaPagina);
       }
     } catch (err) {
       console.error("Erro ao carregar acervo:", err);
@@ -81,7 +87,7 @@ export default function Livros() {
         const generoAleatorio =
           generos[Math.floor(Math.random() * generos.length)];
 
-        const res = await api.get("/externo/buscar-aberto", {
+        const res = await api.get("/livros/buscar-aberto", {
           params: { q: generoAleatorio },
         });
         setSugestoes(res.data);
@@ -98,12 +104,14 @@ export default function Livros() {
         const res = await api.get("/emprestimos-detalhados");
 
         setLivrosEmprestados((prev) => {
-  const idsExistentes = new Set(prev.map((item) => item.id_emprestimo || item.id));
-  const novosLivros = res.data.filter(
-    (item) => !idsExistentes.has(item.id_emprestimo || item.id)
-  );
-  return [...prev, ...novosLivros];
-});
+          const idsExistentes = new Set(
+            prev.map((item) => item.id_emprestimo || item.id),
+          );
+          const novosLivros = res.data.filter(
+            (item) => !idsExistentes.has(item.id_emprestimo || item.id),
+          );
+          return [...prev, ...novosLivros];
+        });
       } catch (err) {
         console.log("Erro ao carregar livros emprestados:", err);
       }
@@ -114,9 +122,22 @@ export default function Livros() {
     return () => clearInterval(interval);
   }, []);
 
+  const formatarParaBR = (dataIso) => {
+  if (!dataIso) return "";
+  const dataObj = new Date(dataIso);
+  
+  if (isNaN(dataObj.getTime())) {
+    return ""; 
+  }
+  
+  return new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC' }).format(dataObj);
+};
+
   const obterStatusEmprestimo = (data_devolucao) => {
     if (!data_devolucao) return { texto: "", classe: "" };
-    const [dia, mes, ano] = data_devolucao.split("/");
+
+    const dataBr = formatarParaBR(data_devolucao);
+    const [dia, mes, ano] = dataBr.split("/");
     const prevista = new Date(`${ano}-${mes}-${dia}`);
     const hoje = new Date();
 
@@ -131,7 +152,7 @@ export default function Livros() {
 
   useEffect(() => {
     realizarBuscaAcervo("");
-  }, []);
+  }, [realizarBuscaAcervo]);
 
   useEffect(() => {
     if (hash) {
@@ -146,21 +167,20 @@ export default function Livros() {
 
   return (
     <>
-      <div className="sugestao">
+      <div className="sugestao" id="inicio">
         <Container fluid>
           <Row className="mb-5 justify-content-center">
             <Col md={8}>
               <Form.Control
                 type="text"
-                placeholder="Digite o nome do livro ou autor(a)"
+                placeholder="Digite o nome do livro ou autor(a) e pressione Enter"
                 className="barra-busca-custom"
                 value={busca}
-                onChange={(e) => {
-                  const novoTermo = e.target.value;
-                  setBusca(novoTermo);
-
-                  if (novoTermo.length >= 3 || novoTermo.length === 0) {
-                    realizarBuscaAcervo(novoTermo, 1);
+                onChange={(e) => setBusca(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    realizarBuscaAcervo(busca, 1);
                   }
                 }}
               />
@@ -178,6 +198,12 @@ export default function Livros() {
               {sugestoes
                 .slice(indiceCarrosel, indiceCarrosel + 5)
                 .map((livro) => {
+                  const financeiro = gerarDadosFinanceiros(
+                    livro.id_externo ||
+                      livro.id ||
+                      livro.googleId ||
+                      livro.titulo.length,
+                  );
                   return (
                     <Col
                       key={livro.id_externo || livro.id}
@@ -209,6 +235,18 @@ export default function Livros() {
                           </div>
                           <h5 title={livro.titulo}>{livro.titulo}</h5>
                           <p title={livro.autor}>{livro.autor}</p>
+                          <div className="valor-container">
+                            <div className="text-white fw-bold ">
+                              R$ {financeiro?.preco_venda?.toFixed(2) || "0.00"}
+                            </div>
+                          </div>
+                          <Link
+                            to={`/livro${livro.id_externo || livro.id}`}
+                            className="btn btn-sm w-100 text-dark fw-bold"
+                            style={{ backgroundColor: "var(--dourado)" }}
+                          >
+                            Alugar
+                          </Link>
                         </div>
                       </div>
                     </Col>
@@ -227,39 +265,39 @@ export default function Livros() {
             <h3 className="m-5 fw-bolder text-dark">Livros com Você</h3>
             <Row className="ms-5">
               {livrosEmprestados.map((item) => (
-                  <Col md={4} key={item.id_emprestimo || item.id}>
-                    <div className="card-horizontal">
-                      <img
-                        src={
-                          item.livro?.capa ||
-                          item.capa ||
-                          "https://via.placeholder.com/150"
-                        }
-                        alt={item.livro?.titulo || item.titulo}
-                      />
-                      <div className="card-horizontal-info">
-                        <h6 className="text-center mb-2">
-                          {item.livro?.titulo || item.titulo}
-                        </h6>
-                        <small className="text-muted">
-                          Devolução: {item.data_devolucao}
-                        </small>
-                        <div className="situacao mt-2">
-                          {(() => {
-                            const status = obterStatusEmprestimo(
-                              item.data_devolucao,
-                            );
-                            return (
-                              <strong className={status.classe}>
-                                {status.texto}
-                              </strong>
-                            );
-                          })()}
-                        </div>
+                <Col md={4} key={item.id_emprestimo || item.id}>
+                  <div className="card-horizontal m-1">
+                    <img
+                      src={
+                        item.livro?.capa ||
+                        item.capa ||
+                        "https://via.placeholder.com/150"
+                      }
+                      alt={item.livro?.titulo || item.titulo}
+                    />
+                    <div className="card-horizontal-info">
+                      <h6 className="text-center mb-2">
+                        {item.livro?.titulo || item.titulo}
+                      </h6>
+                      <small className="text-muted">
+                        Devolução: {item.data_devolucao}
+                      </small>
+                      <div className="situacao mt-2">
+                        {(() => {
+                          const status = obterStatusEmprestimo(
+                            item.data_devolucao,
+                          );
+                          return (
+                            <strong className={status.classe}>
+                              {status.texto}
+                            </strong>
+                          );
+                        })()}
                       </div>
                     </div>
-                  </Col>
-                ))}
+                  </div>
+                </Col>
+              ))}
             </Row>
           </Container>
         </div>
@@ -269,45 +307,65 @@ export default function Livros() {
           <h3 className="m-5 fw-bolder text-dark">Resultado da Busca</h3>
           <Row className="px-5">
             {catalago.length > 0 ? (
-              catalago.map((item) => (
-                <Col
-                  key={item.id_externo}
-                  xs={12}
-                  sm={6}
-                  md={4}
-                  lg={2}
-                  className="mb-4"
-                >
-                  <div className="card-livro">
-                    <img
-                      src={item.capa}
-                      alt={item.titulo}
-                      className="img-fluid"
-                      style={{ height: "250px", objectFit: "cover" }}
-                    />
-                    <div className="info-livro">
-                      <div className="estrelas mt-3">
-                        {[1, 2, 3, 4, 5].map((estrela) => (
-                          <span
-                            key={estrela}
-                            style={{
-                              color:
-                                estrela <= (item.avaliacao || 0)
-                                  ? "gold"
-                                  : "rgba(255,255,255,0.2)",
-                            }}
-                          >
-                            {" "}
-                            ★
-                          </span>
-                        ))}
+              catalago.map((item) => {
+                const financeiro = gerarDadosFinanceiros(
+                  item.id_externo ||
+                    item.id ||
+                    item.googleId ||
+                    item.titulo.length,
+                );
+                return (
+                  <Col
+                    key={item.id_externo}
+                    xs={12}
+                    sm={6}
+                    md={4}
+                    lg={2}
+                    className="mb-4"
+                  >
+                    <div className="card-livro">
+                      <img
+                        src={item.capa}
+                        alt={item.titulo}
+                        className="img-fluid"
+                        style={{ height: "250px", objectFit: "cover" }}
+                      />
+                      <div className="info-livro">
+                        <div className="estrelas mt-3">
+                          {[1, 2, 3, 4, 5].map((estrela) => (
+                            <span
+                              key={estrela}
+                              style={{
+                                color:
+                                  estrela <= (item.avaliacao || 0)
+                                    ? "gold"
+                                    : "rgba(255,255,255,0.2)",
+                              }}
+                            >
+                              {" "}
+                              ★
+                            </span>
+                          ))}
+                        </div>
+                        <h5 title={item.titulo}>{item.titulo}</h5>
+                        <p title={item.autor}>{item.autor} </p>
+                        <div className="valor-container">
+                          <div className="text-white fw-bold ">
+                            R$ {financeiro?.preco_venda?.toFixed(2) || "0.00"}
+                          </div>
+                        </div>
+                        <Link
+                          to={`/livro${item.id_externo || item.id}`}
+                          className="btn btn-sm w-100 text-dark fw-bold"
+                          style={{ backgroundColor: "var(--dourado)" }}
+                        >
+                          Alugar
+                        </Link>{" "}
                       </div>
-                      <h5 title={item.titulo}>{item.titulo}</h5>
-                      <p title={item.autor}>{item.autor} </p>
                     </div>
-                  </div>
-                </Col>
-              ))
+                  </Col>
+                );
+              })
             ) : (
               <div className="text-center w-100">
                 <p className="text-muted">

@@ -19,7 +19,7 @@ export default function Sidebar() {
             <li className="nav-item ms-4">
               <Link
                 className="nav-link text-white mt-2 animacao hover-border"
-                to="/inicio"
+                to="/inicio#inicio"
               >
                 <img src="/casa.png" alt="Início" className="icone me-3" />
                 <span>Início</span>
@@ -35,19 +35,7 @@ export default function Sidebar() {
               </Link>
             </li>
             <span className="text-white ms-4 mt-4 mb-2 fs-5">Seu Acervo</span>
-            <li className="nav-item ms-4">
-              <Link
-                className="nav-link text-white animacao hover-border mt-2"
-                to="/anotacões"
-              >
-                <img
-                  src="/editor-de-texto.png"
-                  alt="Minha Anotação"
-                  className="icone me-3"
-                />
-                <span>Minha Anotação</span>
-              </Link>
-            </li>
+            
             <li className="nav-item ms-4">
               <Link
                 className="nav-link text-white animacao hover-border mt-2"
@@ -59,19 +47,6 @@ export default function Sidebar() {
                   className="icone me-3"
                 />
                 <span>Minha Lista</span>
-              </Link>
-            </li>
-            <li className="nav-item ms-4">
-              <Link
-                className="nav-link text-white animacao hover-border mt-2"
-                to="/continuar"
-              >
-                <img
-                  src="/lendo-um-livro.png"
-                  alt="Continuar Lendo"
-                  className="icone me-3"
-                />
-                <span>Continuar Lendo</span>
               </Link>
             </li>
             <li className="nav-item ms-4">

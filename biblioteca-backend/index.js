@@ -15,8 +15,6 @@ const dbConfig = {
 };
 
 let pool;
-const rotaExterno = require('./routes/externo.js');
-app.use('/externo', rotaExterno());
 
 async function initializeDb() {
   pool = await mysql.createPool(dbConfig);
