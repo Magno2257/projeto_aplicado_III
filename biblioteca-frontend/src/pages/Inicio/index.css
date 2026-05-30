@@ -52,7 +52,7 @@ body {
 .card-livro {
   background-color: #1a365d;
   width: 200px;
-  height: 430px;
+  height: 480px;
   border-radius: 4px;
   overflow: hidden;
   display: flex;
@@ -213,3 +213,12 @@ body {
   margin-bottom: 8px;
 }
 
+.btn-alugar {
+  background-color: var(--dourado) !important;
+  transition: background-color 0.2s ease !important;
+}
+
+/* Efeito ao passar o mouse (escurece levemente o dourado) */
+.btn-alugar:hover {
+  background-color: rgb(167, 138, 59) !important; 
+}

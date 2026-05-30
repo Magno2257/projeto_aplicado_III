@@ -2,10 +2,12 @@ import { useState, useEffect, useCallback } from "react";
 import { Form, Container, Row, Col } from "react-bootstrap";
 import { useLocation, Link } from "react-router-dom";
 import api from "../../services/api";
+import { useCarrinho } from "../../components/context/CarrinhoContext";
 import "./index.css";
 
 export default function Livros() {
   const { hash } = useLocation();
+  const { adicionarAoCarrinho } = useCarrinho();
   const gerarDadosFinanceiros = (id) => {
     const precosBase = [29.9, 45.0, 19.8, 59.0, 34.5, 42.9, 15.5, 89.9];
     const taxasAtraso = [1.5, 2.0, 2.5, 3.0, 1.8, 4.0];
@@ -123,15 +125,17 @@ export default function Livros() {
   }, []);
 
   const formatarParaBR = (dataIso) => {
-  if (!dataIso) return "";
-  const dataObj = new Date(dataIso);
-  
-  if (isNaN(dataObj.getTime())) {
-    return ""; 
-  }
-  
-  return new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC' }).format(dataObj);
-};
+    if (!dataIso) return "";
+    const dataObj = new Date(dataIso);
+
+    if (isNaN(dataObj.getTime())) {
+      return "";
+    }
+
+    return new Intl.DateTimeFormat("pt-BR", { timeZone: "UTC" }).format(
+      dataObj,
+    );
+  };
 
   const obterStatusEmprestimo = (data_devolucao) => {
     if (!data_devolucao) return { texto: "", classe: "" };
@@ -240,13 +244,31 @@ export default function Livros() {
                               R$ {financeiro?.preco_venda?.toFixed(2) || "0.00"}
                             </div>
                           </div>
-                          <Link
-                            to={`/livro${livro.id_externo || livro.id}`}
-                            className="btn btn-sm w-100 text-dark fw-bold"
-                            style={{ backgroundColor: "var(--dourado)" }}
-                          >
-                            Alugar
-                          </Link>
+                          <div className="d-flex flex-column gap-2 mt-2">
+                            {/* Botão de Informações corrigido com a barra '/' e a variável livro */}
+                            <Link
+                              to={`/livro/${livro.id_externo || livro.id}`}
+                              className="btn btn-sm btn-outline-light fw-bold w-100"
+                            >
+                              Informações
+                            </Link>
+
+                            {/* Botão de Alugar associado à variável livro */}
+                            <button
+                              type="button"
+                              className="btn btn-alugar btn-sm mt-1 w-100 text-dark fw-bold border-0"
+                              onClick={() => {
+                                adicionarAoCarrinho({
+                                  id_livro: livro.id_externo || livro.id,
+                                  titulo: livro.titulo,
+                                  capa: livro.capa,
+                                  autor: livro.autor,
+                                });
+                              }}
+                            >
+                              Alugar
+                            </button>
+                          </div>
                         </div>
                       </div>
                     </Col>
@@ -354,13 +376,31 @@ export default function Livros() {
                             R$ {financeiro?.preco_venda?.toFixed(2) || "0.00"}
                           </div>
                         </div>
-                        <Link
-                          to={`/livro${item.id_externo || item.id}`}
-                          className="btn btn-sm w-100 text-dark fw-bold"
-                          style={{ backgroundColor: "var(--dourado)" }}
-                        >
-                          Alugar
-                        </Link>{" "}
+                        <div className="d-flex flex-column gap-2 mt-2">
+                          {/* Botão de Informações para o catálogo */}
+                          <Link
+                            to={`/livro/${item.id_externo || item.id}`}
+                            className="btn btn-sm btn-outline-light fw-bold w-100"
+                          >
+                            Informações
+                          </Link>
+
+                          {/* Botão de Alugar para o catálogo */}
+                          <button
+    type="button"
+    className="btn btn-sm w-100 text-dark fw-bold border-0 btn-alugar"
+    onClick={() => {
+      adicionarAoCarrinho({
+        id_livro: item.id_externo || item.id,
+        titulo: item.titulo,
+        capa: item.capa, // Garante que a imagem vai para o estado global
+        autor: item.autor
+      });
+    }}
+  >
+    Alugar
+  </button>
+                        </div>
                       </div>
                     </div>
                   </Col>

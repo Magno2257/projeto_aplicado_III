@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { NavHashLink } from "react-router-hash-link";
+import  CarrinhoIcone from "../CarrinhoIcone";
 import "./index.css";
 
 export default function Sidebar() {
@@ -61,6 +61,9 @@ export default function Sidebar() {
                 />
                 <span>Livros Lindos</span>
               </Link>
+            </li>
+            <li className="nav-item ms-4 mt-2">
+              <CarrinhoIcone />
             </li>
           </ul>
         </div>

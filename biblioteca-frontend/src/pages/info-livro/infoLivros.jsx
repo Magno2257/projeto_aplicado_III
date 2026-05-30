@@ -1,7 +1,7 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
-import axios from "axios"; // ou o seu serviço de API configurado
+import axios from "axios";
 import "./infoLivros.css";
 
 export default function InfoLivro() {
@@ -94,15 +94,7 @@ export default function InfoLivro() {
               <div className="d-flex flex-wrap justify-content-between align-items-center gap-4 mt-2">
                 <button className="botao-alugar-principal">Alugar</button>
 
-                <div className="d-flex align-items-center gap-4">
-
-                  <div className="opcao-icone-secundario d-flex flex-column align-items-center text-center text-white-50">
-                    <div className="circulo-icone">
-                      <div className="carrinho"></div>
-                    </div>
-                    <small className="mt-1 texto-cariinho">Adicionar</small>
-                  </div>
-                </div>
+                
               </div>
             </Col>
           </Row>

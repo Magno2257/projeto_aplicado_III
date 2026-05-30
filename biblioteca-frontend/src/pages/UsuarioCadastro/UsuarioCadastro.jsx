@@ -97,11 +97,16 @@ export default function UsuarioCadastro() {
         if (!payload.senha) delete payload.senha;
         await api.put(`/usuarios/${id}`, payload);
         alert("Usuário atualizado com sucesso!");
+        navigate('/inicio');
       } else {
-        await api.post("/usuarios", formData);
+        const res = await api.post("/usuarios", formData);
         alert("Usuário cadastrado com sucesso!");
+        if(res.data && res.data.token) {
+          localStorage.setItem("token", res.data.token);
+        }
+
+        navigate("/inicio");
       }
-      navigate("/Inicio");
     } catch (err) {
       alert("Erro ao salvar usuário");
       console.error(err);

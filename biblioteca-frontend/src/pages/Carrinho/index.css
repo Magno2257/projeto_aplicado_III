@@ -1,0 +1,18 @@
+:root{
+  --azul: #1a365d;
+  --branco: #fff;
+  --cinza-claro: #d9d9d9;
+  --dourado: #d4af37;
+  --azul-acinzentado: #526874;
+}
+.btn-dourado {
+  background-color: var(--azul-acinzentado) !important;
+  color: var(--branco) !important;
+  transition: background-color 0.2s ease-in-out;
+}
+
+/* Efeito opcional: escurecer levemente quando o usuário passar o mouse */
+.btn-dourado:hover {
+  background-color: #303a41 !important; /* Um tom de dourado mais escuro */
+  color: var(--branco) !important;
+}

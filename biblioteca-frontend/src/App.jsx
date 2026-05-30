@@ -17,11 +17,13 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Sidebar from "./components/Sidebar/Sidebar";
 import InfoLivros from "./pages/info-livro/infoLivros";
 
+// IMPORTAÇÕES DO CARRINHO
+import CarrinhoProvider from "./components/context/CarrinhoContext";
+import Carrinho from "./pages/Carrinho/Carrinho";
+
 function Layout({ children }) {
   const location = useLocation();
-
-  const rotasSemSidebar = ["/", "/Login", "/usuarios/cadastro"];
-
+  const rotasSemSidebar = ["/", "/login", "/usuarios/cadastro"];
   const mostrarSidebar = !rotasSemSidebar.includes(location.pathname);
 
   return (
@@ -34,98 +36,35 @@ function Layout({ children }) {
 
 function App() {
   return (
-    <Router>
-      <Layout>
-        <Routes>
-          {/* Rotas públicas */}
-          <Route path="/" element={<Login />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/usuarios/cadastro" element={<UsuarioCadastro />} />
+    // O Provedor encapsula o Router e o Layout para dar acesso global a todos
+    <CarrinhoProvider>
+      <Router>
+        <Layout>
+          <Routes>
+            {/* Rotas públicas */}
+            <Route path="/" element={<Login />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/usuarios/cadastro" element={<UsuarioCadastro />} />
 
-          {/* Rotas protegidas - requerem login */}
-          <Route
-            path="/usuarios"
-            element={
-              <ProtectedRoute>
-                <Usuarios />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/usuarios/cadastro/:id"
-            element={
-              <ProtectedRoute>
-                <UsuarioCadastro />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/inicio"
-            element={
-              <ProtectedRoute>
-                <Inicio />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/livro/:id/*"
-            element={
-              <ProtectedRoute>
-                <InfoLivros />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/livros/cadastro"
-            element={
-              <ProtectedRoute>
-                <LivroCadastro />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/livros/cadastro/:id"
-            element={
-              <ProtectedRoute>
-                <LivroCadastro />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/emprestimos"
-            element={
-              <ProtectedRoute>
-                <Emprestimos />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/emprestimos/cadastro"
-            element={
-              <ProtectedRoute>
-                <EmprestimoCadastro />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/relatorios"
-            element={
-              <ProtectedRoute>
-                <Relatorios />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/multas"
-            element={
-              <ProtectedRoute>
-                <Multas />
-              </ProtectedRoute>
-            }
-          />
-        </Routes>
-      </Layout>
-    </Router>
+            {/* Rotas protegidas */}
+            <Route path="/usuarios" element={<ProtectedRoute><Usuarios /></ProtectedRoute>} />
+            <Route path="/usuarios/cadastro/:id" element={<ProtectedRoute><UsuarioCadastro /></ProtectedRoute>} />
+            <Route path="/inicio" element={<ProtectedRoute><Inicio /></ProtectedRoute>} />
+            <Route path="/livro/:id/*" element={<ProtectedRoute><InfoLivros /></ProtectedRoute>} />
+            
+            {/* Rota da página de listagem do carrinho */}
+            <Route path="/carrinho" element={<ProtectedRoute><Carrinho /></ProtectedRoute>} />
+            
+            <Route path="/livros/cadastro" element={<ProtectedRoute><LivroCadastro /></ProtectedRoute>} />
+            <Route path="/livros/cadastro/:id" element={<ProtectedRoute><LivroCadastro /></ProtectedRoute>} />
+            <Route path="/emprestimos" element={<ProtectedRoute><Emprestimos /></ProtectedRoute>} />
+            <Route path="/emprestimos/cadastro" element={<ProtectedRoute><EmprestimoCadastro /></ProtectedRoute>} />
+            <Route path="/relatorios" element={<ProtectedRoute><Relatorios /></ProtectedRoute>} />
+            <Route path="/multas" element={<ProtectedRoute><Multas /></ProtectedRoute>} />
+          </Routes>
+        </Layout>
+      </Router>
+    </CarrinhoProvider>
   );
 }
 
