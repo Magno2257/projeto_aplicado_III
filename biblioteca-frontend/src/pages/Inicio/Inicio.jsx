@@ -63,14 +63,14 @@ export default function Livros() {
     }
   };
 
-  // Para voltar
+  
   const voltar = () => {
     if (pagina > 1) {
       realizarBuscaAcervo(busca, pagina - 1);
     }
   };
 
-  // Para avançar
+ 
   const avancar = () => {
     realizarBuscaAcervo(busca, pagina + 1);
   };
@@ -100,29 +100,33 @@ export default function Livros() {
     carregarSugestoesExternas();
   }, []);
 
-  useEffect(() => {
-    const buscarEmprestimosAtuais = async () => {
-      try {
-        const res = await api.get("/emprestimos-detalhados");
+ 
+useEffect(() => {
+  const buscarLivrosEmprestados = async () => {
+    try {
+      const dadosSalvos = localStorage.getItem("user");
+      const usuarioLogado = dadosSalvos ? JSON.parse(dadosSalvos) : null;
 
-        setLivrosEmprestados((prev) => {
-          const idsExistentes = new Set(
-            prev.map((item) => item.id_emprestimo || item.id),
-          );
-          const novosLivros = res.data.filter(
-            (item) => !idsExistentes.has(item.id_emprestimo || item.id),
-          );
-          return [...prev, ...novosLivros];
-        });
-      } catch (err) {
-        console.log("Erro ao carregar livros emprestados:", err);
+      // Se não houver usuário ou se for ADMIN, não buscamos nem listamos livros emprestados na home
+      if (!usuarioLogado || usuarioLogado.tipo_usuario === "admin") {
+        setLivrosEmprestados([]);
+        return; 
       }
-    };
 
-    buscarEmprestimosAtuais();
-    const interval = setInterval(buscarEmprestimosAtuais, 5000);
-    return () => clearInterval(interval);
-  }, []);
+      // Se for aluno comum, busca normalmente os livros dele
+      const res = await api.get("/emprestimos-detalhados");
+      const meusLivros = res.data.filter(
+        (item) => Number(item.id_usuario) === Number(usuarioLogado.id_usuario || usuarioLogado.id)
+      );
+      setLivrosEmprestados(meusLivros);
+
+    } catch (err) {
+      console.error("Erro ao buscar livros emprestados:", err);
+    }
+  };
+
+  buscarLivrosEmprestados();
+}, []);
 
   const formatarParaBR = (dataIso) => {
     if (!dataIso) return "";
@@ -157,6 +161,26 @@ export default function Livros() {
   useEffect(() => {
     realizarBuscaAcervo("");
   }, [realizarBuscaAcervo]);
+
+  const confirmarEntregaLivro = async (idEmprestimo, idLivro) => {
+  try {
+    
+    await api.put(`/emprestimos/devolver`, {
+      id_emprestimo: idEmprestimo,
+      id_livro: idLivro,
+      data_devolucao: new Date().toISOString().slice(0, 10)
+    });
+
+    alert("Entrega confirmada com sucesso!");
+
+    setLivrosEmprestados((listaAtual) => 
+      listaAtual.filter((item) => item.id_emprestimo !== idEmprestimo)
+    );
+  } catch (err) {
+    console.error("Erro ao confirmar devolução:", err);
+    alert(err.response?.data?.error || "Erro ao processar devolução.");
+  }
+};
 
   useEffect(() => {
     if (hash) {
@@ -245,15 +269,15 @@ export default function Livros() {
                             </div>
                           </div>
                           <div className="d-flex flex-column gap-2 mt-2">
-                            {/* Botão de Informações corrigido com a barra '/' e a variável livro */}
+                           
                             <Link
-                              to={`/livro/${livro.id_externo || livro.id}`}
+                              to={`/livro${livro.id_externo || livro.id}`}
                               className="btn btn-sm btn-outline-light fw-bold w-100"
                             >
                               Informações
                             </Link>
 
-                            {/* Botão de Alugar associado à variável livro */}
+                           
                             <button
                               type="button"
                               className="btn btn-alugar btn-sm mt-1 w-100 text-dark fw-bold border-0"
@@ -282,48 +306,55 @@ export default function Livros() {
         </Container>
       </div>
       {livrosEmprestados && livrosEmprestados.length > 0 && (
-        <div className="continue-lendo-container">
-          <Container fluid>
-            <h3 className="m-5 fw-bolder text-dark">Livros com Você</h3>
-            <Row className="ms-5">
-              {livrosEmprestados.map((item) => (
-                <Col md={4} key={item.id_emprestimo || item.id}>
-                  <div className="card-horizontal m-1">
-                    <img
-                      src={
-                        item.livro?.capa ||
-                        item.capa ||
-                        "https://via.placeholder.com/150"
-                      }
-                      alt={item.livro?.titulo || item.titulo}
-                    />
-                    <div className="card-horizontal-info">
-                      <h6 className="text-center mb-2">
-                        {item.livro?.titulo || item.titulo}
-                      </h6>
-                      <small className="text-muted">
-                        Devolução: {item.data_devolucao}
-                      </small>
-                      <div className="situacao mt-2">
-                        {(() => {
-                          const status = obterStatusEmprestimo(
-                            item.data_devolucao,
-                          );
-                          return (
-                            <strong className={status.classe}>
-                              {status.texto}
-                            </strong>
-                          );
-                        })()}
-                      </div>
-                    </div>
+  <div className="continue-lendo-container">
+    <Container fluid>
+      <h3 className="m-5 fw-bolder text-dark">Livros com Você</h3>
+      <Row className="ms-5">
+        {livrosEmprestados.map((item) => {
+          
+          const dataRetirada = item.data_emprestimo;
+          const dataEntrega = item.data_prevista;
+
+          return (
+            <Col md={4} key={item.id_emprestimo || item.id}>
+              <div className="card-horizontal m-1">
+                <div className="card-horizontal-info">
+                  
+                  <h6 className="text-center mb-2 w-100">
+                    {item.livro?.titulo || item.titulo}
+                  </h6>
+                  
+                 
+                  <small className="text-muted d-block">
+                    Retirado em: {dataRetirada ? formatarParaBR(dataRetirada) : "Não informado"}
+                  </small>
+
+                 
+                  <small className="text-muted d-block">
+                    Prazo de Entrega: {dataEntrega ? formatarParaBR(dataEntrega) : "Não definido"}
+                  </small>
+                  
+                  
+                  <div className="situacao mt-2">
+                    {(() => {
+                    
+                      const status = obterStatusEmprestimo(dataEntrega);
+                      return (
+                        <strong className={status.classe}>
+                          {status.texto || "Em dia"}
+                        </strong>
+                      );
+                    })()}
                   </div>
-                </Col>
-              ))}
-            </Row>
-          </Container>
-        </div>
-      )}
+                </div>
+              </div>
+            </Col>
+          );
+        })}
+      </Row>
+    </Container>
+  </div>
+)}
       <div className="catalago-container" id="meu-acervo">
         <Container fluid>
           <h3 className="m-5 fw-bolder text-dark">Resultado da Busca</h3>
@@ -377,15 +408,14 @@ export default function Livros() {
                           </div>
                         </div>
                         <div className="d-flex flex-column gap-2 mt-2">
-                          {/* Botão de Informações para o catálogo */}
                           <Link
-                            to={`/livro/${item.id_externo || item.id}`}
+                            to={`/livro${item.id_externo || item.id}`}
                             className="btn btn-sm btn-outline-light fw-bold w-100"
                           >
                             Informações
                           </Link>
 
-                          {/* Botão de Alugar para o catálogo */}
+                         
                           <button
     type="button"
     className="btn btn-sm w-100 text-dark fw-bold border-0 btn-alugar"
@@ -393,7 +423,7 @@ export default function Livros() {
       adicionarAoCarrinho({
         id_livro: item.id_externo || item.id,
         titulo: item.titulo,
-        capa: item.capa, // Garante que a imagem vai para o estado global
+        capa: item.capa, 
         autor: item.autor
       });
     }}

@@ -178,8 +178,8 @@ body {
   text-align: center;
 }
 .card-horizontal-info h6 {
-  max-width: 120px; 
-  margin: 0 auto; 
+  max-width: 90%; 
+  margin: 0 ; 
   line-height: 1.2; 
   word-wrap: break-word; 
 }

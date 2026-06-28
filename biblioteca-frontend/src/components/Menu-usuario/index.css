@@ -1,0 +1,16 @@
+/* Customização para o botão que serve de gatilho do Dropdown */
+.avatar-perfil-posicionado {
+  position: absolute;
+  top: 25px;
+  right: 50px;
+  width: 50px;
+  height: 50px;
+  background-color: #cbd5e1; 
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+}
+
+.avatar-perfil-posicionado::after {
+  display: none !important;
+}

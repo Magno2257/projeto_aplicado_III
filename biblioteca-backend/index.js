@@ -23,7 +23,6 @@ async function initializeDb() {
   const usuariosRoutes = require('./routes/usuarios')(pool);
   const livrosRoutes = require('./routes/livros')(pool);
   const emprestimosRoutes = require('./routes/emprestimos')(pool);
-  const livrosDisponiveisRoutes = require('./routes/livrosDisponiveis')(pool);
   const emprestimosDetalhadosRoutes = require('./routes/emprestimosDetalhados')(pool);
   const authRoutes = require('./routes/auth')(pool);
   const multasRoutes = require('./routes/multas')(pool);
@@ -32,7 +31,6 @@ async function initializeDb() {
   app.use('/usuarios', usuariosRoutes);
   app.use('/livros', livrosRoutes);
   app.use('/emprestimos', emprestimosRoutes);
-  app.use('/livros-disponiveis', livrosDisponiveisRoutes);
   app.use('/emprestimos-detalhados', emprestimosDetalhadosRoutes);
   app.use('/auth', authRoutes);
   app.use('/multas', multasRoutes);

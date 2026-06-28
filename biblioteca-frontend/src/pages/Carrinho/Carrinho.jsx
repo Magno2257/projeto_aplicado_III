@@ -1,18 +1,48 @@
 import { Container, ListGroup, Button } from "react-bootstrap";
 import { useCarrinho } from "../../components/context/CarrinhoContext";
 import { useNavigate, Link } from "react-router-dom";
-import "./index.css"; // Garante a importação das classes de estilo locais
+import api from "../../services/api";
+import "./index.css";
 
 function Carrinho() {
-  // Consome a lista de itens, a função de remoção e a função de limpar do Contexto Global
   const { itens, removerDoCarrinho, limparCarrinho } = useCarrinho();
   const navigate = useNavigate();
+
+ 
+  const finalizarAluguelComAPI = async () => {
+    
+    const usuarioLogado = JSON.parse(localStorage.getItem("user"));
+    
+   
+    if (!usuarioLogado || !usuarioLogado.id) {
+      alert("Você precisa fazer login para realizar um empréstimo!");
+      navigate("/login");
+      return;
+    }
+
+    const confirmado = window.confirm("Deseja confirmar o aluguel dos livros do carrinho?");
+    
+    if (confirmado) {
+      try {
+      
+        await api.post("/emprestimos", {
+          id_usuario: usuarioLogado.id, 
+          livros: itens 
+        });
+
+        limparCarrinho();
+        navigate("/emprestimos");
+      } catch (err) {
+        console.error("Erro na requisição de empréstimo:", err);
+        alert("Falha ao registrar empréstimo com livros da API.");
+      }
+    }
+  };
 
   return (
     <Container className="mt-4 pb-5">
       <h2 className="mb-4 text-dark fw-bolder">Livros no Carrinho</h2>
 
-      {/* Condicional: se o carrinho estiver vazio, mostra uma mensagem e o botão dourado */}
       {itens.length === 0 ? (
         <div className="text-center py-5">
           <p className="text-muted fs-5">
@@ -26,34 +56,32 @@ function Carrinho() {
           </Button>
         </div>
       ) : (
-        /* Se houver itens, renderiza a lista e os botões de ação */
         <>
           <ListGroup variant="flush" className="shadow-sm rounded mb-4">
             {itens.map((livro) => (
               <ListGroup.Item
-                key={livro.id_livro}
+                key={livro.id_externo || livro.id_livro}
                 className="d-flex justify-content-between align-items-center py-3 px-4"
               >
-                {/* Alinhamento horizontal da capa com o título */}
+               
                 <div className="d-flex align-items-center gap-3">
                   <img 
                     src={livro.capa} 
                     alt={livro.titulo} 
-                    style={{ 
-                      width: "50px", 
-                      height: "75px", 
-                      objectFit: "cover", 
-                      borderRadius: "4px" 
-                    }} 
+                    style={{ width: "50px", height: "70px", objectFit: "cover" }}
+                    className="rounded shadow-sm"
                   />
-                  <h5 className="mb-0 text-dark fw-bold">{livro.titulo}</h5>
+                  <div>
+                    <h6 className="mb-1 text-dark fw-bold">{livro.titulo}</h6>
+                    <small className="text-muted">{livro.autor}</small>
+                  </div>
                 </div>
-
-                {/* Agrupamento dos botões da direita (Informações do lado esquerdo de Remover) */}
+                
+               
                 <div className="d-flex gap-2">
                   <Link
-                    to={`/livro/${livro.id_livro}`}
-                    className="btn btn-sm btn-outline-secondary fw-bold d-flex align-items-center"
+                    to={`/livro/${livro.id_externo || livro.id_livro}`}
+                    className="btn btn-outline-secondary btn-sm fw-bold align-content-center"
                   >
                     Informações
                   </Link>
@@ -62,7 +90,7 @@ function Carrinho() {
                     variant="outline-danger"
                     size="sm"
                     className="fw-bold"
-                    onClick={() => removerDoCarrinho(livro.id_livro)}
+                    onClick={() => removerDoCarrinho(livro.id_externo || livro.id_livro)}
                   >
                     Remover
                   </Button>
@@ -71,14 +99,11 @@ function Carrinho() {
             ))}
           </ListGroup>
 
-          {/* Botões inferiores centralizados */}
+         
           <div className="d-flex justify-content-center gap-3 mt-4">
             <Button
               className="btn-dourado text-white border-0 px-4 py-2 fw-bold"
-              onClick={() => {
-                alert("Redirecionando para o pagamento...");
-                // Aqui você pode usar: navigate("/pagamento") quando criar a rota
-              }}
+              onClick={finalizarAluguelComAPI}
             >
               Fazer Pagamento
             </Button>
@@ -87,7 +112,8 @@ function Carrinho() {
               variant="outline-danger"
               className="px-4 py-2 fw-bold"
               onClick={() => {
-                if (window.confirm("Tem certeza que deseja esvaziar o carrinho?")) {
+                const resposta = window.confirm("Tem certeza que deseja esvaziar o carrinho?");
+                if (resposta) {
                   limparCarrinho();
                 }
               }}
@@ -101,5 +127,4 @@ function Carrinho() {
   );
 }
 
-// Exportação explícita no rodapé para resolver o SyntaxError do App.jsx
 export default Carrinho;

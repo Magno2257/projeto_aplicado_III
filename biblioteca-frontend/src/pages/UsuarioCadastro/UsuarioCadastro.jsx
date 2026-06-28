@@ -209,6 +209,7 @@ export default function UsuarioCadastro() {
               <option value="aluno">Aluno</option>
               <option value="professor">Professor</option>
               <option value="técnico">Técnico</option>
+              <option value="admin">Administrador</option>
             </Form.Select>
           </Form.Group>
           <div className="d-flex flex-row justify-content-around">

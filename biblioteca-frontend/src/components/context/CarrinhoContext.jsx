@@ -23,7 +23,7 @@ export default function CarrinhoProvider({ children }) {
     const limparCarrinho = () => setItens([]);
 
     return (
-        <CarrinhoContext.Provider value={{itens, adicionarAoCarrinho, removerDoCarrinho}}>
+        <CarrinhoContext.Provider value={{itens, adicionarAoCarrinho, removerDoCarrinho, limparCarrinho}}>
             {children}
         </CarrinhoContext.Provider>
     );

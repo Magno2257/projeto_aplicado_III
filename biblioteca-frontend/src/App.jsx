@@ -4,22 +4,19 @@ import {
   Route,
   useLocation,
 } from "react-router-dom";
-import Usuarios from "./pages/Usuarios";
+import Usuarios from "./pages/usuarios/Usuarios";
 import UsuarioCadastro from "./pages/UsuarioCadastro/UsuarioCadastro";
 import Inicio from "./pages/Inicio/Inicio";
-import LivroCadastro from "./pages/LivroCadastro";
-import Emprestimos from "./pages/Emprestimos";
-import EmprestimoCadastro from "./pages/EmprestimoCadastro";
+import Emprestimos from "./pages/Emprestimo/Emprestimos";
 import Login from "./pages/Login/Login";
-import Relatorios from "./pages/Relatorios";
-import Multas from "./pages/Multas";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Sidebar from "./components/Sidebar/Sidebar";
 import InfoLivros from "./pages/info-livro/infoLivros";
-
-// IMPORTAÇÕES DO CARRINHO
+import MenuUsuario from "./components/Menu-usuario/MenuUsuario";
 import CarrinhoProvider from "./components/context/CarrinhoContext";
 import Carrinho from "./pages/Carrinho/Carrinho";
+import MeuPerfil from "./pages/meu-perfil/meuPerfil";
+import UsuarioDetalhes from "./pages/usuario-detalhes/UsuarioDetalhes";
 
 function Layout({ children }) {
   const location = useLocation();
@@ -29,38 +26,38 @@ function Layout({ children }) {
   return (
     <div className={mostrarSidebar ? "layout-container" : ""}>
       {mostrarSidebar && <Sidebar />}
-      <div className={mostrarSidebar ? "conteudo-scroll" : ""}>{children}</div>
+      
+      <div className={mostrarSidebar ? "conteudo-scroll position-relative" : ""}>
+        {mostrarSidebar && (
+          <div className="d-flex justify-content-end p-3 w-100 position-absolute end-0 top-0" style={{ zIndex: 1000 }}>
+            <MenuUsuario />
+          </div>
+        )}
+        
+        {children}
+      </div>
     </div>
   );
 }
 
 function App() {
   return (
-    // O Provedor encapsula o Router e o Layout para dar acesso global a todos
     <CarrinhoProvider>
       <Router>
         <Layout>
           <Routes>
-            {/* Rotas públicas */}
             <Route path="/" element={<Login />} />
             <Route path="/login" element={<Login />} />
             <Route path="/usuarios/cadastro" element={<UsuarioCadastro />} />
-
-            {/* Rotas protegidas */}
+            <Route path="/usuarios/perfil/:id" element={<ProtectedRoute><MeuPerfil /></ProtectedRoute>} />
             <Route path="/usuarios" element={<ProtectedRoute><Usuarios /></ProtectedRoute>} />
             <Route path="/usuarios/cadastro/:id" element={<ProtectedRoute><UsuarioCadastro /></ProtectedRoute>} />
             <Route path="/inicio" element={<ProtectedRoute><Inicio /></ProtectedRoute>} />
             <Route path="/livro/:id/*" element={<ProtectedRoute><InfoLivros /></ProtectedRoute>} />
-            
-            {/* Rota da página de listagem do carrinho */}
+            <Route path="/usuarios/perfil/:id" element={<UsuarioDetalhes />} />
             <Route path="/carrinho" element={<ProtectedRoute><Carrinho /></ProtectedRoute>} />
             
-            <Route path="/livros/cadastro" element={<ProtectedRoute><LivroCadastro /></ProtectedRoute>} />
-            <Route path="/livros/cadastro/:id" element={<ProtectedRoute><LivroCadastro /></ProtectedRoute>} />
             <Route path="/emprestimos" element={<ProtectedRoute><Emprestimos /></ProtectedRoute>} />
-            <Route path="/emprestimos/cadastro" element={<ProtectedRoute><EmprestimoCadastro /></ProtectedRoute>} />
-            <Route path="/relatorios" element={<ProtectedRoute><Relatorios /></ProtectedRoute>} />
-            <Route path="/multas" element={<ProtectedRoute><Multas /></ProtectedRoute>} />
           </Routes>
         </Layout>
       </Router>

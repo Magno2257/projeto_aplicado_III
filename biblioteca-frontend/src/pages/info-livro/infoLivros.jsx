@@ -1,12 +1,15 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { Container, Row, Col } from "react-bootstrap";
+import { useCarrinho } from "../../components/context/CarrinhoContext";
 import axios from "axios";
 import "./infoLivros.css";
 
 export default function InfoLivro() {
   const params = useParams();
   const navigate = useNavigate();
+
+  const {adicionarAoCarrinho} = useCarrinho();
 
   // Reconstrói o ID vindo da URL da rota (/livro/:id/*)
   const idCompleto = params["*"] ? `${params.id}/${params["*"]}` : params.id;
@@ -92,7 +95,15 @@ export default function InfoLivro() {
               </div>
 
               <div className="d-flex flex-wrap justify-content-between align-items-center gap-4 mt-2">
-                <button className="botao-alugar-principal">Alugar</button>
+                <button className="botao-alugar-principal" onClick={() => {
+                  adicionarAoCarrinho({
+                    id_livro: idCompleto,
+                    titulo: livro.titulo,
+                    capa: livro.capa,
+                    autor: livro.autor || "Autor Desconhecido"
+                  });
+                  navigate('/carrinho');
+                }}>Alugar</button>
 
                 
               </div>
