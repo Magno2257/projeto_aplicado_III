@@ -22,18 +22,18 @@ body{
   display: flex;
   height: 100vh;
   width: 100vw;
-  overflow: hidden; /* Trava o scroll global */
+  overflow: hidden; 
 }
 
-/* A div que carrega as páginas (Inicio, Acervo, etc) */
+
 .conteudo-scroll {
   flex-grow: 1;
   height: 100vh;
-  overflow-y: auto; /* Habilita o scroll apenas aqui[cite: 15] */
+  overflow-y: auto; 
   overflow-x: hidden;
 }
 
-/* Ajuste na Sidebar para ela não encolher */
+
 .sidebar {
   min-width: 300px;
   max-width: 300px;

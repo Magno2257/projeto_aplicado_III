@@ -11,8 +11,8 @@
   transition: background-color 0.2s ease-in-out;
 }
 
-/* Efeito opcional: escurecer levemente quando o usuário passar o mouse */
+
 .btn-dourado:hover {
-  background-color: #303a41 !important; /* Um tom de dourado mais escuro */
+  background-color: #303a41 !important; 
   color: var(--branco) !important;
 }

@@ -56,31 +56,30 @@ export default function Sidebar() {
             </li>
 
             {isAdmin ? (
-             <>
-  <span className="text-white ms-4 mt-4 mb-2 fs-5 d-block">
-    Administração
-  </span>
-  <li className="nav-item ms-4">
-    {/* O d-flex e align-items-center forçam o ícone e o texto a ficarem na mesma linha verticalmente centralizados */}
-    <Link
-      className="nav-link text-white animacao hover-border mt-2 d-flex align-items-center"
-      to="/usuarios"
-    >
-      <img
-        src="/usuario.png"
-        alt="Usuários"
-        className="icone me-3"
-        style={{ width: "24px", display: "block" }}
-      />
-      <span
-        className="text-white"
-        style={{ whiteSpace: "nowrap" }}
-      >
-        Gerenciar Usuários
-      </span>
-    </Link>
-  </li>
-</>
+              <>
+                <span className="text-white ms-4 mt-4 mb-2 fs-5 d-block">
+                  Administração
+                </span>
+                <li className="nav-item ms-4">
+                  <Link
+                    className="nav-link text-white animacao hover-border mt-2 d-flex align-items-center"
+                    to="/usuarios"
+                  >
+                    <img
+                      src="/usuario.png"
+                      alt="Usuários"
+                      className="icone me-3"
+                      style={{ width: "24px", display: "block" }}
+                    />
+                    <span
+                      className="text-white"
+                      style={{ whiteSpace: "nowrap" }}
+                    >
+                      Gerenciar Usuários
+                    </span>
+                  </Link>
+                </li>
+              </>
             ) : (
               <>
                 <span className="text-white ms-4 mt-4 mb-2 fs-5">

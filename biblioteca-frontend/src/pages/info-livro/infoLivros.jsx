@@ -9,12 +9,10 @@ export default function InfoLivro() {
   const params = useParams();
   const navigate = useNavigate();
 
-  const {adicionarAoCarrinho} = useCarrinho();
+  const { adicionarAoCarrinho } = useCarrinho();
 
-  // Reconstrói o ID vindo da URL da rota (/livro/:id/*)
   const idCompleto = params["*"] ? `${params.id}/${params["*"]}` : params.id;
 
-  // Estado para armazenar os dados reais vindos do seu back-end
   const [livro, setLivro] = useState(null);
   const [carregando, setCarregando] = useState(true);
 
@@ -25,7 +23,9 @@ export default function InfoLivro() {
       try {
         setCarregando(true);
 
-        const res = await axios.get(`http://localhost:3000/livros/acervo/detalhes/${idCompleto}`,);
+        const res = await axios.get(
+          `http://localhost:3000/livros/acervo/detalhes/${idCompleto}`,
+        );
 
         setLivro(res.data);
       } catch (erro) {
@@ -67,7 +67,6 @@ export default function InfoLivro() {
               />
             </Col>
 
-            
             <Col xs={12} md={10}>
               <div className="bloco-info-texto">
                 <h2 className="fw-normal mb-1">{livro.titulo}</h2>
@@ -76,36 +75,41 @@ export default function InfoLivro() {
                 <div className="estrelas-avaliacao">
                   <span className="ouro">
                     {[1, 2, 3, 4, 5].map((estrela) => (
-                            <span
-                              key={estrela}
-                              style={{
-                                color:
-                                  estrela <= (livro.avaliacao || 0)
-                                    ? "gold"
-                                    : "rgba(255,255,255,0.2)",
-                              }}
-                            >
-                              {" "}
-                              ★
-                            </span>
-                          ))}
+                      <span
+                        key={estrela}
+                        style={{
+                          color:
+                            estrela <= (livro.avaliacao || 0)
+                              ? "gold"
+                              : "rgba(255,255,255,0.2)",
+                        }}
+                      >
+                        {" "}
+                        ★
+                      </span>
+                    ))}
                   </span>
                 </div>
-                <span className="text-white-50 small">({livro.totalAvaliacoes || 0} Avaliações)</span>
+                <span className="text-white-50 small">
+                  ({livro.totalAvaliacoes || 0} Avaliações)
+                </span>
               </div>
 
               <div className="d-flex flex-wrap justify-content-between align-items-center gap-4 mt-2">
-                <button className="botao-alugar-principal" onClick={() => {
-                  adicionarAoCarrinho({
-                    id_livro: idCompleto,
-                    titulo: livro.titulo,
-                    capa: livro.capa,
-                    autor: livro.autor || "Autor Desconhecido"
-                  });
-                  navigate('/carrinho');
-                }}>Alugar</button>
-
-                
+                <button
+                  className="botao-alugar-principal"
+                  onClick={() => {
+                    adicionarAoCarrinho({
+                      id_livro: idCompleto,
+                      titulo: livro.titulo,
+                      capa: livro.capa,
+                      autor: livro.autor || "Autor Desconhecido",
+                    });
+                    navigate("/carrinho");
+                  }}
+                >
+                  Alugar
+                </button>
               </div>
             </Col>
           </Row>

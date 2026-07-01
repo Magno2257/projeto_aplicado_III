@@ -218,7 +218,7 @@ body {
   transition: background-color 0.2s ease !important;
 }
 
-/* Efeito ao passar o mouse (escurece levemente o dourado) */
+
 .btn-alugar:hover {
   background-color: rgb(167, 138, 59) !important; 
 }

@@ -32,12 +32,11 @@ export default function UsuarioCadastro() {
       ...prev,
       [e.target.name]: e.target.value,
     }));
-    // limpar erros ao digitar
+
     if (e.target.name === "cpf") setCpfError("");
     if (e.target.name === "email") setEmailError("");
   };
 
-  // Função para validar CPF (versão robusta)
   const validarCPF = (cpf) => {
     if (cpf === null || cpf === undefined) return false;
     cpf = String(cpf).replace(/\D/g, "");
@@ -61,7 +60,6 @@ export default function UsuarioCadastro() {
     return resto === Number(cpf[10]);
   };
 
-  // Estado para mensagens de erro de validação
   const [cpfError, setCpfError] = useState("");
   const [emailError, setEmailError] = useState("");
 
@@ -81,7 +79,7 @@ export default function UsuarioCadastro() {
       setEmailError("E-mail inválido");
       hasError = true;
     }
-    // Validar senha no cadastro
+
     if (!id) {
       if (!formData.senha || formData.senha.length < 6) {
         alert("Senha é obrigatória e deve ter ao menos 6 caracteres");
@@ -92,16 +90,15 @@ export default function UsuarioCadastro() {
 
     try {
       if (id) {
-        // não enviar senha vazia ao atualizar
         const payload = { ...formData };
         if (!payload.senha) delete payload.senha;
         await api.put(`/usuarios/${id}`, payload);
         alert("Usuário atualizado com sucesso!");
-        navigate('/inicio');
+        navigate("/inicio");
       } else {
         const res = await api.post("/usuarios", formData);
         alert("Usuário cadastrado com sucesso!");
-        if(res.data && res.data.token) {
+        if (res.data && res.data.token) {
           localStorage.setItem("token", res.data.token);
         }
 
@@ -117,110 +114,113 @@ export default function UsuarioCadastro() {
     <div className="imagem-fundo d-flex flex-column align-items-center justify-content-center">
       <Container className="container">
         <div className="meio  mx-auto">
-        <h2 className="subtitulo">
-          {id ? "Editar Usuário" : "Cadastrar Novo Usuário"}
-        </h2>
+          <h2 className="subtitulo">
+            {id ? "Editar Usuário" : "Cadastrar Novo Usuário"}
+          </h2>
 
-        <Form onSubmit={handleSubmit}>
-          <Form.Group className="mb-3">
-            <Form.Label>Nome completo</Form.Label>
-            <Form.Control
-              type="text"
-              name="nome_completo"
-              value={formData.nome_completo}
-              onChange={handleChange}
-              required
-            />
-          </Form.Group>
+          <Form onSubmit={handleSubmit}>
+            <Form.Group className="mb-3">
+              <Form.Label>Nome completo</Form.Label>
+              <Form.Control
+                type="text"
+                name="nome_completo"
+                value={formData.nome_completo}
+                onChange={handleChange}
+                required
+              />
+            </Form.Group>
 
-          <Form.Group className="mb-3">
-            <Form.Label>CPF</Form.Label>
-            <Form.Control
-              type="text"
-              name="cpf"
-              value={formData.cpf}
-              onChange={handleChange}
-              isInvalid={!!cpfError}
-              placeholder="Digite somente números ou formatado (ex: 000.000.000-00)"
-              required
-            />
-            <Form.Control.Feedback type="invalid">
-              {cpfError}
-            </Form.Control.Feedback>
-          </Form.Group>
+            <Form.Group className="mb-3">
+              <Form.Label>CPF</Form.Label>
+              <Form.Control
+                type="text"
+                name="cpf"
+                value={formData.cpf}
+                onChange={handleChange}
+                isInvalid={!!cpfError}
+                placeholder="Digite somente números ou formatado (ex: 000.000.000-00)"
+                required
+              />
+              <Form.Control.Feedback type="invalid">
+                {cpfError}
+              </Form.Control.Feedback>
+            </Form.Group>
 
-          <Form.Group className="mb-3">
-            <Form.Label>Telefone</Form.Label>
-            <Form.Control
-              type="text"
-              name="telefone"
-              value={formData.telefone}
-              onChange={handleChange}
-            />
-          </Form.Group>
+            <Form.Group className="mb-3">
+              <Form.Label>Telefone</Form.Label>
+              <Form.Control
+                type="text"
+                name="telefone"
+                value={formData.telefone}
+                onChange={handleChange}
+              />
+            </Form.Group>
 
-          <Form.Group className="mb-3">
-            <Form.Label>E-mail</Form.Label>
-            <Form.Control
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              isInvalid={!!emailError}
-              required
-            />
-            <Form.Control.Feedback type="invalid">
-              {emailError}
-            </Form.Control.Feedback>
-          </Form.Group>
+            <Form.Group className="mb-3">
+              <Form.Label>E-mail</Form.Label>
+              <Form.Control
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                isInvalid={!!emailError}
+                required
+              />
+              <Form.Control.Feedback type="invalid">
+                {emailError}
+              </Form.Control.Feedback>
+            </Form.Group>
 
-          <Form.Group className="mb-3">
-            <Form.Label>Senha</Form.Label>
-            <Form.Control
-              type="password"
-              name="senha"
-              value={formData.senha}
-              onChange={handleChange}
-              placeholder={
-                id ? "Deixe em branco para manter a senha atual" : ""
-              }
-              minLength={6}
-              required={!id}
-            />
-          </Form.Group>
+            <Form.Group className="mb-3">
+              <Form.Label>Senha</Form.Label>
+              <Form.Control
+                type="password"
+                name="senha"
+                value={formData.senha}
+                onChange={handleChange}
+                placeholder={
+                  id ? "Deixe em branco para manter a senha atual" : ""
+                }
+                minLength={6}
+                required={!id}
+              />
+            </Form.Group>
 
-          <Form.Group className="mb-3">
-            <Form.Label>Endereço</Form.Label>
-            <Form.Control
-              type="text"
-              name="endereco"
-              value={formData.endereco}
-              onChange={handleChange}
-            />
-          </Form.Group>
+            <Form.Group className="mb-3">
+              <Form.Label>Endereço</Form.Label>
+              <Form.Control
+                type="text"
+                name="endereco"
+                value={formData.endereco}
+                onChange={handleChange}
+              />
+            </Form.Group>
 
-          <Form.Group className="mb-4">
-            <Form.Label>Tipo de Usuário</Form.Label>
-            <Form.Select
-              name="tipo_usuario"
-              value={formData.tipo_usuario}
-              onChange={handleChange}
-            >
-              <option value="aluno">Aluno</option>
-              <option value="professor">Professor</option>
-              <option value="técnico">Técnico</option>
-              <option value="admin">Administrador</option>
-            </Form.Select>
-          </Form.Group>
-          <div className="d-flex flex-row justify-content-around">
-          <Button className="cancelar text-white border-0"  onClick={() => navigate("/Login")}>
-            Cancelar
-          </Button>
-          <Button className="confirmar border-0" type="submit">
-            {id ? "Salvar Alterações" : "Cadastrar"}
-          </Button>
-          </div>
-        </Form>
+            <Form.Group className="mb-4">
+              <Form.Label>Tipo de Usuário</Form.Label>
+              <Form.Select
+                name="tipo_usuario"
+                value={formData.tipo_usuario}
+                onChange={handleChange}
+              >
+                <option value="aluno">Aluno</option>
+                <option value="professor">Professor</option>
+                <option value="técnico">Técnico</option>
+                <option value="admin">Administrador</option>
+              </Form.Select>
+            </Form.Group>
+            <div className="d-flex flex-row justify-content-around">
+              <Button
+                className="cancelar text-white border-0"
+                onClick={() => navigate("/Login")}
+              >
+                Cancelar
+              </Button>
+              <Button className="confirmar border-0" type="submit">
+                {id ? "Salvar Alterações" : "Cadastrar"}
+              </Button>
+            </div>
+          </Form>
         </div>
       </Container>
     </div>

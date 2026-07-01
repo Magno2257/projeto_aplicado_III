@@ -8,26 +8,24 @@ function Carrinho() {
   const { itens, removerDoCarrinho, limparCarrinho } = useCarrinho();
   const navigate = useNavigate();
 
- 
   const finalizarAluguelComAPI = async () => {
-    
     const usuarioLogado = JSON.parse(localStorage.getItem("user"));
-    
-   
+
     if (!usuarioLogado || !usuarioLogado.id) {
       alert("Você precisa fazer login para realizar um empréstimo!");
       navigate("/login");
       return;
     }
 
-    const confirmado = window.confirm("Deseja confirmar o aluguel dos livros do carrinho?");
-    
+    const confirmado = window.confirm(
+      "Deseja confirmar o aluguel dos livros do carrinho?",
+    );
+
     if (confirmado) {
       try {
-      
         await api.post("/emprestimos", {
-          id_usuario: usuarioLogado.id, 
-          livros: itens 
+          id_usuario: usuarioLogado.id,
+          livros: itens,
         });
 
         limparCarrinho();
@@ -63,12 +61,15 @@ function Carrinho() {
                 key={livro.id_externo || livro.id_livro}
                 className="d-flex justify-content-between align-items-center py-3 px-4"
               >
-               
                 <div className="d-flex align-items-center gap-3">
-                  <img 
-                    src={livro.capa} 
-                    alt={livro.titulo} 
-                    style={{ width: "50px", height: "70px", objectFit: "cover" }}
+                  <img
+                    src={livro.capa}
+                    alt={livro.titulo}
+                    style={{
+                      width: "50px",
+                      height: "70px",
+                      objectFit: "cover",
+                    }}
                     className="rounded shadow-sm"
                   />
                   <div>
@@ -76,8 +77,7 @@ function Carrinho() {
                     <small className="text-muted">{livro.autor}</small>
                   </div>
                 </div>
-                
-               
+
                 <div className="d-flex gap-2">
                   <Link
                     to={`/livro/${livro.id_externo || livro.id_livro}`}
@@ -85,12 +85,14 @@ function Carrinho() {
                   >
                     Informações
                   </Link>
-                  
+
                   <Button
                     variant="outline-danger"
                     size="sm"
                     className="fw-bold"
-                    onClick={() => removerDoCarrinho(livro.id_externo || livro.id_livro)}
+                    onClick={() =>
+                      removerDoCarrinho(livro.id_externo || livro.id_livro)
+                    }
                   >
                     Remover
                   </Button>
@@ -99,7 +101,6 @@ function Carrinho() {
             ))}
           </ListGroup>
 
-         
           <div className="d-flex justify-content-center gap-3 mt-4">
             <Button
               className="btn-dourado text-white border-0 px-4 py-2 fw-bold"
@@ -112,7 +113,9 @@ function Carrinho() {
               variant="outline-danger"
               className="px-4 py-2 fw-bold"
               onClick={() => {
-                const resposta = window.confirm("Tem certeza que deseja esvaziar o carrinho?");
+                const resposta = window.confirm(
+                  "Tem certeza que deseja esvaziar o carrinho?",
+                );
                 if (resposta) {
                   limparCarrinho();
                 }

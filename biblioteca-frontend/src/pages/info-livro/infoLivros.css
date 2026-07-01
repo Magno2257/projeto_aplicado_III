@@ -1,16 +1,16 @@
-/* Container Geral da Página */
+
 .detalhes-livro-pagina {
-  background-color: #f5f8f9; /* Fundo acinzentado claro do corpo */
+  background-color: #f5f8f9; 
   min-height: 100vh;
 }
 
-/* Painel Superior Escuro */
+
 .hero-detalhes-banner {
-  background-color: #4a5f6b; /* Cor cinza-azulada escura do cabeçalho */
+  background-color: #4a5f6b; 
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Seta de Voltar */
+
 .botao-voltar-seta {
   background: none;
   border: none;
@@ -28,20 +28,20 @@
   border-radius: 4px;
   object-fit: cover;
 }
-/* Estrelas Amarelas */
+
 .estrelas-avaliacao .ouro {
   color: #f39c12;
   font-size: 1.2rem;
 }
 
-/* Botão Alugar Redondo/Oval */
+
 .botao-alugar-principal {
-  background-color: #f3a63b; /* Tom alaranjado do botão */
+  background-color: #f3a63b; 
   color: #000;
   border: none;
   font-weight: bold;
   padding: 12px 60px;
-  border-radius: 30px; /* Mantém as bordas totalmente ovais */
+  border-radius: 30px; 
   font-size: 1.1rem;
   cursor: pointer;
   transition: background 0.2s;
@@ -60,7 +60,7 @@
   z-index: 10;
   border: none;
 }
-/* Ícones Circulares Secundários */
+
 .circulo-icone {
   width: 45px;
   height: 45px;
@@ -70,7 +70,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0; /* Removido o '0 auto 5px auto' que quebrava o alinhamento flex */
+  margin: 0; 
   font-size: 1.2rem;
   box-shadow: 0 4px 6px rgba(0,0,0,0.1);
   transition: transform 0.2s;
@@ -81,7 +81,7 @@
   cursor: pointer;
 }
 
-/* Ajuste sutil para o texto abaixo dos círculos */
+
 .opcao-icone-secundario small {
   font-size: 0.75rem;
   max-width: 80px; 
@@ -108,7 +108,7 @@ height: 24px;
   font-size: 0.85rem;
 }
 
-/* Avatar do Perfil superior direito */
+
 .avatar-perfil-posicionado {
   position: absolute;
   top: 25px;
@@ -119,7 +119,7 @@ height: 24px;
   border-radius: 50%;
 }
 
-/* Títulos do Corpo */
+
 .seletor-aba-falso {
   letter-spacing: 1px;
   color: #000;
@@ -127,11 +127,11 @@ height: 24px;
 
 .texto-descricao-reallh {
   font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  font-size: 0.95rem;        /* Tamanho equilibrado para leitura */
-  font-weight: 400;          /* Peso normal da fonte */
-  color: #444444;            /* Cinza escuro suave que reduz o cansaço visual */
-  line-height: 1.7 !important; /* Força o espaçamento alto e idêntico ao da imagem */
-  text-align: justify;       /* Distribui o texto elegantemente no bloco */
+  font-size: 0.95rem;        
+  font-weight: 400;          
+  color: #444444;            
+  line-height: 1.7 !important; 
+  text-align: justify;      
 }
 
 /* Texto Técnico Lateral */
